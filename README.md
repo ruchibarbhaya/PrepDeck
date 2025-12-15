@@ -1,70 +1,98 @@
-# Getting Started with Create React App
+# 🚀 PrepDeck: The Intelligent Interview Companion
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## 📖 Overview
+Preparing for technical interviews can be overwhelming. **PrepDeck** is a full-stack, interactive interview preparation platform designed to help developers master their core concepts—from Data Structures & Algorithms to Behavioral Questions.
 
-## Available Scripts
+Unlike static study lists, PrepDeck offers an immersive environment where you can actively track your retention, simulate real interview pressure, and manage your preparation journey.
 
-In the project directory, you can run:
+## ✨ Complete Feature List
 
-### `npm start`
+### 🔐 Authentication & Security
+* **Secure Signup/Login:** Users must create an account to access the library ("Locked Experience").
+* **Smart Validation:** Client-side checks ensure passwords contain a mix of uppercase, lowercase, and numbers.
+* **Duplicate Prevention:** Database-level unique indexing prevents multiple accounts with the same email.
+* **Secure Session:** Logout functionality completely clears session data from the browser.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### 🧠 Flashcard Study Mode (Active Recall)
+* **Interactive Interface:** Cards feature a flip animation to reveal answers.
+* **Narrative-First Edit Mode:** Users can modify default answers to fit their personal stories and insights.
+* **Shuffle Mode:** Randomizes card order to prevent rote memorization.
+* **Self-Assessment:** Users mark cards as "Know" or "Still Learning" during the session.
+* **Targeted Practice:** At the end of a session, users can choose to **"Practice Only Wrong Cards"** to focus on weak points.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### ⏱️ Practice Test Mode (Simulation)
+* **Real-Time Pressure:** A built-in **3-minute timer** simulates actual interview constraints.
+* **Instant Feedback:** Multiple-choice format with immediate scoring upon completion.
+* **Result Analysis:** Detailed breakdown of performance after every test.
 
-### `npm test`
+### 📊 The Command Center (Dashboard)
+* **Visual Activity Chart:** A dynamic graph updates in real-time to show progress (Empty state vs. Active state).
+* **Total Accuracy Score:** A running calculation of every correct answer vs. total questions attempted.
+* **Hard Reset:** A "Reset" button that syncs with the database to wipe all progress and return the user to a clean slate.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 📂 "My Decks" & Organization
+* **Smart Progression (The 90% Rule):**
+    * **Completed:** Decks with scores below 90%.
+    * **Mastered:** Decks are only promoted here if the user scores **above 90%**.
+* **Favorites System:** Star icon to pin frequently used decks to the top of the library.
+* **To-Do List:** Integrated task manager for non-technical prep (e.g., "Research Company Culture").
+* **Deck Management:** Users can remove decks from their list using the **Trash/Delete** icon.
 
-### `npm run build`
+## 🛠️ Tech Stack & Architecture
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+**Frontend:**
+* **React.js:** For a responsive, app-like user interface.
+* **Context API (AuthContext):** A centralized "hub" that manages global user state (sessions, login status) to avoid prop-drilling.
+* **Axios:** Handles asynchronous HTTP requests to the backend.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+**Backend:**
+* **Node.js & Express.js:** RESTful API handling secure routes (GET, POST, PUT).
+* **Bcrypt:** For secure password hashing.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+**Database:**
+* **MongoDB Atlas:** Cloud database utilizing unique indexing (to prevent duplicate emails) and nested schemas to handle user-specific progress (`completedDecks`, `masteredDecks`, `todos`).
 
-### `npm run eject`
+## 🚀 Getting Started
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Prerequisites
+* Node.js installed
+* MongoDB Atlas connection string
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Installation
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+1.  **Clone the repository**
+    ```bash
+    git clone [https://github.com/yourusername/prepdeck.git](https://github.com/yourusername/prepdeck.git)
+    cd prepdeck
+    ```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+2.  **Install Backend Dependencies**
+    ```bash
+    cd server
+    npm install
+    ```
 
-## Learn More
+3.  **Install Frontend Dependencies**
+    ```bash
+    cd ../client
+    npm install
+    ```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+4.  **Environment Setup**
+    Create a `.env` file in the `server` folder and add your MongoDB credentials:
+    ```env
+    MONGO_URI=your_mongodb_connection_string
+  
+    ```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+5.  **Run the App**
+    * Start Backend: `node server.js` (in server folder)
+    * Start Frontend: `npm start` (in client folder)
 
-### Code Splitting
+## 👥 Contributors
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+* **Ruchi Barbhaya:** Full Stack Developer
+* **Tanvi Misar:** Full Stack Developer
 
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
+*Built with MERN Stack.*
